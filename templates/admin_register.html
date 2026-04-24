@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Register</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Admin Register</h2>
+
+    {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" class="card">
+      <input name="username" placeholder="Admin Username" required><br>
+      <input name="password" type="password" placeholder="Password" required><br>
+      <button type="submit" class="btn">Create Admin</button>
+    </form>
+
+    <p><a href="{{ url_for('admin_login') }}">Back to Admin Login</a></p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>User Dashboard</h2>
+    <p>Welcome {{ name }}</p>
+    <div class="navbar">
+      <a href="/my-bookings">My Bookings</a>
+      <a href="/logout">Logout</a>
+    </div>
+
+    <table>
+      <tr>
+        <th>Title</th>
+        <th>Date</th>
+        <th>Location</th>
+        <th>Price (₹)</th>
+        <th>Seats Left</th>
+        <th>Book</th>
+      </tr>
+
+      {% for e in events %}
+      <tr>
+        <td>{{ e[1] }}</td>
+        <td>{{ e[3] }}</td>
+        <td>{{ e[4] }}</td>
+        <td>₹{{ e[6] }}</td>
+        <td>{{ e[8] }}</td>
+        <td>
+          {% if e[8] > 0 %}
+          <form method="POST" action="/book/{{ e[0] }}" onsubmit="return ensureFields(this)">
+            <label>Qty:</label>
+            <input type="number" name="qty" value="1" min="1" max="{{ e[8] }}" required
+                   oninput="generateFields(this)">
+
+            <div class="ticketDetails"></div>
+
+            <button type="submit" class="btn">Book</button>
+          </form>
+          {% else %}
+            Full
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+
+  <script>
+  function generateFields(qtyInput) {
+    const form = qtyInput.closest("form");
+    const container = form.querySelector(".ticketDetails");
+    const qty = parseInt(qtyInput.value || "1");
+
+    container.innerHTML = "";
+    for (let i = 1; i <= qty; i++) {
+      container.innerHTML += `
+        <hr>
+        <b>Ticket ${i} Details</b><br><br>
+        <input name="full_name_${i}" placeholder="Full name" required><br><br>
+        <input name="phone_${i}" placeholder="Phone" required><br><br>
+        <input name="id_proof_${i}" placeholder="ID proof (optional)"><br><br>
+      `;
+    }
+  }
+
+  function ensureFields(form) {
+    // if user clicks Book without changing qty, fields might be empty -> generate for 1
+    const qtyInput = form.querySelector('input[name="qty"]');
+    if (!form.querySelector('.ticketDetails input')) {
+      generateFields(qtyInput);
+    }
+    return true;
+  }
+
+  // generate initial fields for all forms after page load
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll('input[name="qty"]').forEach(q => generateFields(q));
+  });
+  </script>
+</body>
+</html>

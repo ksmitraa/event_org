@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Event</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Add New Event</h2>
+
+    {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" class="card">
+      <label>Title</label><br>
+      <input type="text" name="title" required><br>
+
+      <label>Description</label><br>
+      <textarea name="description"></textarea><br>
+
+      <label>Event Date</label><br>
+      <input type="date" name="event_date" required><br>
+
+      <label>Location</label><br>
+      <input type="text" name="location" required><br>
+
+      <label>Capacity</label><br>
+      <input type="number" name="capacity" min="1" required><br>
+
+      <label>Price (₹)</label><br>
+      <input type="number" name="price" step="0.01" min="0" required><br>
+
+      <button type="submit" class="btn">Add Event</button>
+    </form>
+
+    <p><a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a></p>
+  </div>
+</body>
+</html>

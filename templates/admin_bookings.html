@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Confirmed Bookings</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>All Confirmed Bookings</h2>
+
+    <table>
+      <tr>
+        <th>Ticket</th>
+        <th>Event</th>
+        <th>Date</th>
+        <th>Location</th>
+        <th>User</th>
+        <th>Email</th>
+        <th>Person Name</th>
+        <th>Phone</th>
+        <th>ID Proof</th>
+        <th>Amount</th>
+        <th>Payment</th>
+        <th>Booked At</th>
+      </tr>
+
+      {% for b in bookings %}
+      <tr>
+        <td>{{ b.ticket_id }}</td>
+        <td>{{ b.event_title }}</td>
+        <td>{{ b.event_date }}</td>
+        <td>{{ b.location }}</td>
+        <td>{{ b.user_name }}</td>
+        <td>{{ b.user_email }}</td>
+        <td>{{ b.full_name }}</td>
+        <td>{{ b.phone }}</td>
+        <td>{{ b.id_proof }}</td>
+        <td>₹{{ b.amount }}</td>
+        <td>{{ b.payment_status }}</td>
+        <td>{{ b.created_at }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <p><a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a></p>
+  </div>
+</body>
+</html>

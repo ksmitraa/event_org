@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Summary</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Payment Summary</h2>
+
+    <table>
+      <tr>
+        <th>Ticket ID</th>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Price</th>
+        <th>Status</th>
+      </tr>
+
+      {% for t in tickets %}
+      <tr>
+        <td>{{ t[0] }}</td>
+        <td>{{ t[1] }}</td>
+        <td>{{ t[2] }}</td>
+        <td>₹{{ t[3] }}</td>
+        <td>{{ t[4] }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <h3>Total Amount to Pay: ₹{{ total }}</h3>
+
+    <form method="POST" action="/payment/confirm" class="card">
+      <button type="submit" class="btn">✅ Payment Done (Confirm Booking)</button>
+    </form>
+
+    <p><a href="{{ url_for('user_dashboard') }}">Back to Dashboard</a></p>
+  </div>
+</body>
+</html>

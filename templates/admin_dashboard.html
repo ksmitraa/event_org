@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Welcome, {{ admin }}</h2>
+    <div class="navbar">
+      <a href="/admin/bookings">View All Bookings</a>
+      <a href="{{ url_for('add_event') }}">➕ Add Event</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+
+    <table>
+      <tr>
+        <th>Title</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Booked</th>
+        <th>Action</th>
+      </tr>
+
+      {% for e in events %}
+      <tr>
+        <td>{{ e[1] }}</td>   <!-- title -->
+        <td>{{ e[3] }}</td>   <!-- event_date -->
+        <td>{{ e[6] }}</td>   <!-- status -->
+        <td>{{ e[-1] }}</td>  <!-- booked_count (last column) -->
+        <td>
+          <a href="{{ url_for('edit_event', event_id=e[0]) }}">Edit</a> |
+          <a href="{{ url_for('delete_event', event_id=e[0]) }}"
+             onclick="return confirm('Delete this event?')">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</body>
+</html>

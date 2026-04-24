@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bookings</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>My Bookings</h2>
+    <p>Welcome {{ name }}</p>
+    <div class="navbar">
+      <a href="{{ url_for('user_dashboard') }}">Back to Dashboard</a>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+
+    <table>
+      <tr>
+        <th>Ticket ID</th>
+        <th>Event</th>
+        <th>Date</th>
+        <th>Location</th>
+        <th>Person</th>
+        <th>Phone</th>
+        <th>Amount</th>
+        <th>Payment</th>
+        <th>Booked At</th>
+        <th>Action</th>
+      </tr>
+
+      {% for b in bookings %}
+      <tr>
+        <td>{{ b.ticket_id }}</td>
+        <td>{{ b.event_title }}</td>
+        <td>{{ b.event_date }}</td>
+        <td>{{ b.location }}</td>
+        <td>{{ b.full_name }}</td>
+        <td>{{ b.phone }}</td>
+        <td>₹{{ b.amount }}</td>
+        <td>{{ b.payment_status }}</td>
+        <td>{{ b.created_at }}</td>
+
+        <td>
+          {% if b.payment_status == 'pending' %}
+            <form method="POST" action="/booking/pay/{{ b.ticket_id }}" style="display:inline;">
+              <button type="submit" class="btn">Pay Now</button>
+            </form>
+
+            <form method="POST" action="/booking/cancel/{{ b.ticket_id }}" style="display:inline;">
+              <button type="submit" onclick="return confirm('Cancel this booking?')" class="btn">Cancel</button>
+            </form>
+          {% else %}
+            ✅ Confirmed
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</body>
+</html>

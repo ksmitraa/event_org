@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Event</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Edit Event</h2>
+    {% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+    <form method="POST" class="card">
+      <label>Title</label><br>
+      <input name="title" value="{{ event[1] }}" required><br>
+
+      <label>Description</label><br>
+      <textarea name="description">{{ event[2] }}</textarea><br>
+
+      <label>Event Date</label><br>
+      <input type="date" name="event_date" value="{{ event['event_date'] }}" required><br>
+
+      <label>Location</label><br>
+      <input name="location" value="{{ event[4] }}" required><br>
+
+      <label>Capacity</label><br>
+      <input type="number" name="capacity" value="{{ event[5] }}" min="1" required><br>
+
+      <label>Price (₹)</label><br>
+      <input type="number" name="price" step="0.01" min="0" value="{{ event['price'] }}" required><br>
+
+      <label>Status</label><br>
+      <select name="status">
+        <option value="active" {% if event[6]=='active' %}selected{% endif %}>Active</option>
+        <option value="inactive" {% if event[6]=='inactive' %}selected{% endif %}>Inactive</option>
+      </select><br>
+
+      <button type="submit" class="btn">Update Event</button>
+    </form>
+    <p><a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a></p>
+  </div>
+</body>
+</html>
